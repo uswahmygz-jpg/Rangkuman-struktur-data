@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkuman Struktur Data</title>
+    <style>
+        body {
+            margin: 0; padding: 0; font-family: Arial, sans-serif;
+            display: flex; flex-direction: column; height: 100vh;
+            justify-content: flex-start; align-items: center;
+            background-color: #ffffff; padding-top: 15vh; box-sizing: border-box;
+            position: relative;
+        }
+        .profile-container { position: absolute; top: 20px; right: 20px; }
+        .profile-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #dfe1e5; display: block; }
+        .buttons-container { margin-bottom: 25px; display: flex; gap: 12px; }
+        .google-btn {
+            background-color: #f8f9fa; border: 1px solid #f8f9fa; border-radius: 4px;
+            color: #3c4043; font-size: 14px; padding: 0 16px; line-height: 27px;
+            height: 36px; min-width: 54px; text-align: center; cursor: pointer; user-select: none;
+        }
+        .google-btn:hover { box-shadow: 0 1px 1px rgba(0,0,0,.1); border-color: #dadce0; color: #202124; }
+        .logo { font-size: 60px; font-weight: bold; letter-spacing: -4px; margin-bottom: 20px; user-select: none; }
+        .s { color: #4285F4; } .t1 { color: #EA4335; } .r1 { color: #FBBC05; } .u1 { color: #4285F4; }
+        .k { color: #34A853; } .t2 { color: #EA4335; } .u2 { color: #4285F4; } .r2 { color: #EA4335; }
+        .d { color: #FBBC05; } .a1 { color: #4285F4; } .t3 { color: #34A853; } .a2 { color: #EA4335; }
+        .search-container { width: 100%; max-width: 584px; padding: 0 20px; box-sizing: border-box; margin-bottom: 30px; }
+        .search-box { display: flex; align-items: center; border: 1px solid #dfe1e5; border-radius: 24px; height: 44px; padding: 0 15px; background: #fff; transition: box-shadow 0.2s; }
+        .search-box:focus-within { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: rgba(223,225,229,0); }
+        .search-icon { color: #9aa0a6; margin-right: 10px; font-size: 16px; }
+        .search-box input { flex: 1; border: none; height: 100%; font-size: 16px; outline: none; color: #000; }
+        .strukdat-info { max-width: 584px; width: 100%; padding: 0 20px; box-sizing: border-box; }
+        .info-card { background-color: #fdfdfd; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .info-card h4 { margin-top: 0; color: #202124; font-size: 16px; border-bottom: 1px solid #f0f0f0; padding-bottom: 8px; }
+        .info-card p { color: #4d5156; font-size: 14px; line-height: 1.5; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <img src="profilku.jpeg" alt="Foto Profil" class="profile-img" onerror="this.src='https://gstatic.com'">
+    </div>
+    <center>
+    <div class="buttons-container">
+    <button class="google-btn"
+    onclick="window.location.href='Biodata_250411100092_Uswatun hasanah.html'">
+        👤 Biodata Saya
+    </button>
+</div></center>
+
+    <div class="logo">
+        <span class="s">S</span><span class="t1">T</span><span class="r1">R</span><span class="u1">U</span><span class="k">K</span><span class="t2">T</span><span class="u2">U</span><span class="r2">R</span><span class="d">D</span><span class="a1">A</span><span class="t3">T</span><span class="a2">A</span>
+    </div>
+    <div class="search-container">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="queryInput" placeholder="Belajar apa hari ini? " onkeydown="if(event.key==='Enter') lakukanPencarian()">
+        </div>
+    </div>
+    <div class="strukdat-info">
+        <div class="info-card">
+            <h4>💡 Apa itu Struktur Data (Strukdat)?</h4>
+            <p>Struktur Data adalah cara merepresentasikan, mengatur, dan menyimpan data di dalam memori komputer agar dapat diakses dan dimodifikasi secara efisien dan logis. Struktur data yang baik membantu membuat program berjalan lebih cepat dan hemat memori.</p>
+        </div>
+    </div>
+    <script>
+        function lakukanPencarian() {
+            const kataKunci = document.getElementById('queryInput').value;
+            if (kataKunci.trim() !== "") {
+                window.location.href = "hasil.html?q=" + encodeURIComponent(kataKunci);
+            }
+        }
+    </script>
+</body>
+</html>

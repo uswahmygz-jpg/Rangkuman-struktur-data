@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Struktur Data & Algoritma</title>
+    <!-- Library Highlight.js untuk Pewarnaan Kode VS Code -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.7; color: #333; background-color: #f4f6f9; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 800px; background-color: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); box-sizing: border-box; position: relative; }
+        .konten-materi { display: none; } /* Semua materi disembunyikan awalnya */
+        h1 { color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 15px; margin-top: 0; max-width: 80%; }
+        h2 { color: #2980b9; margin-top: 30px; border-bottom: 1px solid #f0f0f0; padding-bottom: 5px; }
+        h3 { color: #16a085; margin-top: 20px; }
+        p { font-size: 16px; text-align: justify; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 8px; font-size: 15px; }
+        .info-box { background-color: #e8f4fd; border-left: 5px solid #3498db; padding: 15px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; font-size: 15px; }
+        .table-box { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .table-box th, .table-box td { border: 1px solid #dfe1e5; padding: 10px 15px; text-align: left; }
+        .table-box th { background-color: #f8f9fa; color: #333; }
+        .back-btn { display: inline-block; margin-bottom: 20px; color: #7f8c8d; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .back-btn:hover { color: #2c3e50; }
+        
+        /* Gambar Ilustrasi Contoh */
+        .img-container { text-align: center; margin: 25px 0; background-color: #f8f9fa; border: 1px dashed #ccd1d9; padding: 15px; border-radius: 8px; }
+        .example-img { max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #e6e9ed; }
+        .img-caption { display: block; margin-top: 8px; font-size: 13px; color: #656d78; font-style: italic; }
+
+        /* Kotak Kode VS Code */
+        /* Kotak Kode VS Code */
+.code-box{
+    background:#ffffff;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    margin:25px 0;
+    overflow-x:auto;
+    overflow-y:visible;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.code-header{
+    background:#2d2d2d;
+    padding:12px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Bagian kiri */
+.code-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.dots{
+    display:flex;
+    gap:6px;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.dot-1{
+    background:#ff5f56;
+}
+
+.dot-2{
+    background:#ffbd2e;
+}
+
+.dot-3{
+    background:#27c93f;
+}
+
+.file-label{
+    color:#cfcfcf;
+    font-size:13px;
+    font-family:Consolas, monospace;
+}
+
+/* Tombol copy */
+.copy-btn{
+    background:#444;
+    color:white;
+    border:none;
+    padding:7px 14px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.copy-btn:hover{
+    background:#007acc;
+}
+
+/* Area kode */
+pre{
+    margin:0;
+    overflow-x:auto;
+}
+
+pre code{
+    display:block;
+    padding:25px;
+    font-size:15px;
+    line-height:1.8;
+    font-family:Consolas,"Courier New",monospace;
+    background:#f8f8f8;
+    color:#000;
+    white-space:pre;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Foto Profil -->
+        <div class="profile-container">
+            <img src="profilku.jpeg" alt="Foto Profil" class="profile-img" onerror="this.src='https://gstatic.com'">
+        </div>
+        <a href="javascript:history.back()" class="back-btn">← Kembali</a>
+
+        <!-- ================= 1. MATERI STACK ================= -->
+        <div id="materi-stack" class="konten-materi">
+            <h1>1. STACK (Tumpukan)</h1>
+            <h2>Pengertian Stack</h2>
+           <p>
+Stack merupakan struktur data linear yang digunakan untuk menyimpan sekumpulan data
+secara berurutan dengan prinsip <strong>LIFO (Last In First Out)</strong>,
+yang berarti data yang terakhir dimasukkan ke dalam Stack akan menjadi data pertama
+yang dikeluarkan. Dengan kata lain, elemen yang berada paling atas memiliki
+prioritas lebih tinggi untuk diakses dibandingkan elemen yang berada di bawahnya.
+</p>
+
+<p>
+Struktur data Stack hanya memiliki satu titik akses, yaitu pada bagian atas
+yang disebut <strong>Top</strong>. Seluruh proses penambahan maupun penghapusan
+data dilakukan melalui bagian tersebut. Karena mekanisme ini, Stack memiliki
+proses operasi yang cepat dan efisien terutama pada operasi penambahan
+(<em>Push</em>) dan penghapusan (<em>Pop</em>) data.
+</p>
+
+<p>
+Dalam ilmu komputer, Stack menjadi salah satu struktur data yang sangat penting
+karena banyak digunakan pada sistem komputer dan pemrograman. Beberapa penerapannya
+antara lain pada proses pemanggilan fungsi (<em>Function Call</em>), rekursif
+(<em>Recursion</em>), fitur Undo/Redo pada aplikasi pengolah dokumen, riwayat
+halaman browser, hingga proses evaluasi ekspresi matematika seperti Infix,
+Prefix, dan Postfix.
+</p>
+
+<div class="info-box">
+Stack dapat dianalogikan seperti tumpukan piring di kantin.
+Ketika piring ditumpuk, piring terakhir yang diletakkan di bagian atas
+akan menjadi piring pertama yang diambil. Sistem ini mengikuti prinsip
+LIFO (Last In First Out).
+</div>
+            <!-- TEMPAT FOTO CONTOH STACK -->
+            <div class="img-container">
+                <img src="stack.png" alt="Ilustrasi Struktur Stack" class="example-img" onerror="this.src='https://placehold.co'">
+                <span class="img-caption">Gambar 1: Alur Kerja Operasi Push dan Pop pada Stack (LIFO)</span>
+            </div>
+
+            <h2>Operasi pada Stack</h2>
+            <ul>
+                <li><strong>Push:</strong> Digunakan untuk menambahkan data ke bagian atas stack.</li>
+                <li><strong>Pop:</strong> Digunakan untuk mengambil / menghapus data paling atas.</li>
+                <li><strong>Peek:</strong> Melihat data paling atas tanpa menghapusnya.</li>
+                <li><strong>IsEmpty:</strong> Mengecek apakah stack kosong.</li>
+                <li><strong>Size:</strong> Menghitung jumlah elemen dalam stack.</li>
+            </ul>
+
+            <h2>Implementasi Stack di Python</h2>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">stack_impl.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-stack', this)">Copy</button>
+                </div>
+                <pre><code id="code-stack" class="language-python">class Stack:
+    def __init__(self):
+        self.items = []
+
+    def isEmpty(self):
+        return self.items == []
+
+    def push(self, data):
+        self.items.append(data)
+
+    def pop(self):
+        return self.items.pop()
+
+    def peek(self):
+        return self.items[-1]
+
+    def size(self):
+        return len(self.items)
+
+    s = Stack()
+    s.push(10)
+    s.push(20)
+    s.push(30)
+    print("Isi stack awal:", s.items) # Output: [10, 20, 30]
+    s.pop()
+    print("Setelah di-pop:", s.items) # Output: [10, 20]</code></pre>
+            </div>
+
+            <h2>Contoh Soal:</h2>
+            <p>
+1. Buat fungsi untuk konversi bilangan desimal menjadi biner dengan ketentuan sebagai berikut:
+
+(a) Gunakan operasi-operasi pada Stack
+
+(b) Parameter fungsi berupa nilai desimal yang akan dijadikan nilai biner
+
+(c) Terdapat dua buah return value :
+
+i. Nilai biner hasil konversi
+
+ii. Tahapan operasi stack yang diperlukan dalam proses konversi
+
+(d) Contoh output yang dihasilkan dapat dilihat pada Gambar 4</p>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">stack_impl.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-stack', this)">Copy</button>
+                </div>
+                <pre><code id="code-stack" class="language-python">class Stack:
+    class Stack:
+    def __init__(self):
+        self.items = []
+
+    # Push → menambahkan data
+    def push(self, data):
+        self.items.append(data)
+
+    # Pop → mengambil data paling atas
+    def pop(self):
+        return self.items.pop()
+
+    # Cek kosong
+    def isEmpty(self):
+        return len(self.items) == 0
+
+def desimalKeBiner(desimal):
+    
+    stack = Stack()
+    langkah = []
+
+    # Proses konversi desimal → biner
+    while desimal > 0:
+        sisa = desimal % 2
+        
+        stack.push(sisa)
+        langkah.append(
+            f"Push({sisa}) → Stack = {stack.items.copy()}"
+        )
+
+        desimal = desimal // 2
+
+    biner = ""
+
+    # Ambil isi stack
+    while not stack.isEmpty():
+        nilai = stack.pop()
+
+        langkah.append(
+            f"Pop() = {nilai} → Stack = {stack.items.copy()}"
+        )
+
+        biner += str(nilai)
+
+    return biner, langkah
+
+# Contoh penggunaan
+hasil, tahapan = desimalKeBiner(13)
+
+print("Hasil biner =", hasil)
+
+print("\nTahapan operasi Stack:")
+for i in tahapan:
+    print(i)
+
+    output:
+Hasil biner = 1101
+Tahapan operasi Stack:
+
+Push(1) → Stack = [1]
+Push(0) → Stack = [1, 0]
+Push(1) → Stack = [1, 0, 1]
+Push(1) → Stack = [1, 0, 1, 1]
+
+Pop() = 1 → Stack = [1, 0, 1]
+Pop() = 1 → Stack = [1, 0]
+Pop() = 0 → Stack = [1]
+Pop() = 1 → Stack = []
+                </code></pre>
+            </div>
+
+
+            <h2>Kelebihan & Kekurangan</h2>
+            <p><strong>Kelebihan:</strong> Implementasi mudah, proses push dan pop cepat, cocok untuk fungsi rekursi.<br>
+            <strong>Kekurangan:</strong> Hanya dapat mengakses bagian atas, tidak fleksibel untuk pencarian acak.</p>
+        </div>
+
+        <!-- ================= 2. MATERI QUEUE ================= -->
+            <div id="materi-queue" class="konten-materi">
+        <div class="info-box">
+            <h1>2. QUEUE (Antrean)</h1>
+            <h2>Pengertian Queue</h2>
+            <p>
+Queue merupakan struktur data linear yang bekerja menggunakan prinsip
+<strong>FIFO (First In First Out)</strong>, yang berarti data yang masuk
+lebih dahulu akan keluar lebih dahulu. Konsep ini sama seperti antrean
+dalam kehidupan sehari-hari, di mana orang yang datang lebih dulu akan
+dilayani terlebih dahulu dibandingkan orang yang datang belakangan.
+</p>
+
+<p>
+Pada Queue, proses penambahan data dilakukan pada bagian belakang
+yang disebut <strong>Rear</strong>, sedangkan proses penghapusan data
+dilakukan pada bagian depan yang disebut <strong>Front</strong>.
+Karena memiliki dua titik akses berbeda, Queue sangat cocok digunakan
+untuk mengelola data yang memerlukan urutan pelayanan secara adil.
+</p>
+
+<p>
+Struktur data Queue banyak digunakan dalam berbagai sistem komputer,
+misalnya pada sistem antrean rumah sakit, antrean printer, sistem
+penjadwalan proses pada sistem operasi, pengiriman data jaringan,
+hingga sistem pelayanan pelanggan pada aplikasi modern.
+</p>
+
+<div class="info-box">
+Queue dapat dianalogikan seperti antrean kasir supermarket.
+Orang yang datang lebih dulu akan dilayani terlebih dahulu,
+sedangkan orang yang datang terakhir harus menunggu di belakang antrean.
+Konsep ini mengikuti prinsip FIFO (First In First Out).
+
+</div>
+
+<h2>Karakteristik Queue</h2>
+
+<ul>
+
+<li>Menggunakan prinsip FIFO (First In First Out).</li>
+
+<li>Memiliki dua posisi utama yaitu Front dan Rear.</li>
+
+<li>Penambahan data dilakukan dari bagian belakang (Rear).</li>
+
+<li>Penghapusan data dilakukan dari bagian depan (Front).</li>
+
+<li>Digunakan untuk proses yang memerlukan urutan pelayanan.</li>
+
+</ul>
+
+<h2>Bagian Pada Queue</h2>
+
+<table class="table-box">
+
+<tr>
+<th>Bagian</th>
+<th>Fungsi</th>
+</tr>
+
+<tr>
+<td>Front</td>
+<td>Menunjukkan elemen paling depan yang akan keluar terlebih dahulu</td>
+</tr>
+
+<tr>
+<td>Rear</td>
+<td>Menunjukkan elemen paling belakang tempat data baru ditambahkan</td>
+</tr>
+
+<tr>
+<td>Enqueue</td>
+<td>Menambahkan data ke belakang antrean</td>
+</tr>
+
+<tr>
+<td>Dequeue</td>
+<td>Menghapus data dari depan antrean</td>
+</tr>
+
+</table>
+            <p>Queue merupakan struktur data linear yang beka meliputi antrian bank, antrian rumah sakit, dan antrian kasir supermarket.</div>
+            
+            <!-- TEMPAT FOTO CONTOH QUEUE -->
+            <div class="img-container">
+                <img src="queue.png" alt="Ilustrasi Struktur Queue" class="example-img" onerror="this.src='https://placehold.co'">
+                <span class="img-caption">gambar ilustrasi queue</span>
+            </div>
+
+            <h2>Implementasi Queue di Python</h2>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">queue_impl.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-queue', this)">Copy</button>
+                </div>
+                <pre><code id="code-queue" class="language-python">class Queue:
+    def __init__(self):
+        self.items = []
+
+    def enqueue(self, data):
+        self.items.append(data)
+
+    def dequeue(self):
+        return self.items.pop(0) # Menghapus indeks pertama
+
+q = Queue()
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+print("Isi antrean:", q.items) # Output: [10, 20, 30]
+q.dequeue()
+print("Setelah dequeue:", q.items) # Output: [20, 30]</code></pre>
+            </div>
+             <h2>Contoh soal:</h2>
+             <p><strong>Studi Kasus:</strong><br><br>
+
+Sebuah klinik ingin membuat sistem antrean pasien menggunakan
+struktur data Queue. Pasien yang datang lebih dahulu harus
+dilayani lebih dahulu sesuai prinsip FIFO
+(<em>First In First Out</em>).
+
+Buatlah program Python dengan ketentuan berikut:
+
+<ul>
+
+<li>Buat class bernama <strong>Queue</strong>.</li>
+
+<li>Buat fungsi <strong>enqueue()</strong> untuk menambahkan pasien.</li>
+
+<li>Buat fungsi <strong>dequeue()</strong> untuk memanggil pasien.</li>
+
+<li>Buat fungsi <strong>front()</strong> untuk melihat pasien paling depan.</li>
+
+<li>Tampilkan isi antrean setiap terjadi perubahan.</li>
+
+</ul></p>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">queue_impl.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-queue', this)">Copy</button>
+                </div>
+                <pre><code id="code-queue" class="language-python">
+    class Queue:
+    def __init__(self):
+        self.items = []
+
+    # Menambah pasien ke antrean
+    def enqueue(self, data):
+        self.items.append(data)
+        print(f"Pasien masuk: {data}")
+
+    # Memanggil pasien
+    def dequeue(self):
+        if len(self.items) == 0:
+            print("Antrean kosong")
+        else:
+            pasien = self.items.pop(0)
+            print(f"Pasien dipanggil: {pasien}")
+
+    # Melihat pasien paling depan
+    def front(self):
+        if len(self.items) == 0:
+            return "Antrean kosong"
+        return self.items[0]
+
+    # Menampilkan antrean
+    def tampil(self):
+        print("Isi antrean:", self.items)
+
+
+# Membuat objek Queue
+klinik = Queue()
+
+# Input sesuai soal
+klinik.enqueue("Budi")
+klinik.enqueue("Siti")
+klinik.enqueue("Andi")
+
+print()
+klinik.tampil()
+print()
+klinik.dequeue()
+print()
+klinik.tampil()
+print()
+print("Pasien paling depan:", klinik.front())
+
+# output:
+Pasien masuk: Budi
+Pasien masuk: Siti
+Pasien masuk: Andi
+
+Isi antrean:
+['Budi', 'Siti', 'Andi']
+
+Pasien dipanggil: Budi
+
+Isi antrean:
+['Siti', 'Andi']
+
+Pasien paling depan: Siti
+                </code></pre>
+            </div>
+        </div>
+        
+
+               <!-- ================= 3. MATERI INFIX, PREFIX, POSTFIX (UTUH) ================= -->
+        <div id="materi-hash" class="konten-materi">
+            <h1>3. INFIX, PREFIX, DAN POSTFIX</h1>
+            
+            <h2>Pengertian</h2>
+            <p>
+Dalam matematika maupun pemrograman, suatu operasi aritmatika dapat
+dituliskan dalam beberapa bentuk penulisan ekspresi. Perbedaan bentuk
+tersebut ditentukan berdasarkan posisi operator terhadap operand.
+Operand adalah nilai atau variabel yang akan diproses
+(contoh: A, B, C), sedangkan operator adalah simbol operasi
+(contoh: +, -, *, /).
+</p>
+
+<p>
+Terdapat tiga bentuk penulisan ekspresi yang paling umum digunakan,
+yaitu <strong>Infix</strong>, <strong>Prefix</strong>, dan
+<strong>Postfix</strong>. Ketiga bentuk tersebut sebenarnya memiliki
+tujuan yang sama yaitu melakukan operasi matematika, namun cara
+penulisannya berbeda.
+</p>
+
+<p>
+Dalam kehidupan sehari-hari, manusia lebih mudah memahami bentuk
+Infix karena operator berada di tengah. Namun komputer lebih mudah
+memproses Prefix dan Postfix karena tidak memerlukan banyak aturan
+prioritas operator maupun penggunaan tanda kurung.
+</p>
+
+<div class="info-box">
+
+<strong>Istilah penting:</strong>
+
+<ul>
+
+<li>
+<strong>Operand</strong> → nilai atau variabel yang diproses
+(contoh: A, B, 5, 10)
+</li>
+
+<li>
+<strong>Operator</strong> → simbol operasi matematika
+(contoh: +, -, *, /)
+</li>
+
+</ul>
+
+</div>
+
+<h2>Tujuan Penggunaan Infix, Prefix, dan Postfix</h2>
+
+<p>
+Ketiga bentuk ekspresi ini digunakan untuk mempermudah proses
+perhitungan dan evaluasi operasi matematika, terutama pada sistem
+komputer dan compiler bahasa pemrograman.
+</p>
+
+<p>
+Beberapa tujuan penggunaannya antara lain:
+</p>
+
+<ul>
+
+<li>Mengurangi ambiguitas dalam operasi matematika.</li>
+
+<li>Mempermudah proses evaluasi ekspresi oleh komputer.</li>
+
+<li>Menghindari penggunaan tanda kurung yang berlebihan.</li>
+
+<li>Mempercepat proses parsing pada compiler.</li>
+
+<li>Memanfaatkan struktur data Stack untuk proses evaluasi.</li>
+
+</ul>
+
+<h2>Penerapan Dalam Kehidupan Nyata</h2>
+
+<ul>
+
+<li>Kalkulator digital</li>
+
+<li>Compiler bahasa pemrograman</li>
+
+<li>Interpreter bahasa pemrograman</li>
+
+<li>Mesin perhitungan matematika</li>
+
+<li>Evaluasi ekspresi dalam sistem komputer</li>
+
+</ul>
+
+<div class="info-box">
+
+Contoh ekspresi:
+
+<pre>
+A + B × C
+</pre>
+
+Pada manusia biasanya dibaca:
+
+<pre>
+A + (B × C)
+</pre>
+
+Sedangkan komputer sering mengubahnya menjadi:
+
+Prefix:
++A*BC
+
+Postfix:
+ABC*+
+</pre>
+
+agar proses perhitungannya lebih mudah dilakukan.
+
+</div>
+            <h3>A. INFIX</h3>
+            <p>Infix merupakan bentuk operasi yang operatornya berada di tengah operand.</p>
+            <div class="info-box">
+                <strong>Bentuk umum:</strong> Operand Operator Operand <br>
+                <strong>Contoh:</strong> A + B, A - B, A * B, A / B
+            </div>
+            <p>Contoh lebih kompleks: <code style="background:#f1f1f1;padding:2px 5px;">A + B * C</code>. Karena operator memiliki prioritas, maka ekspresi tersebut dibaca sebagai <code style="background:#f1f1f1;padding:2px 5px;">A + (B * C)</code>, bukan <code style="background:#f1f1f1;padding:2px 5px;">(A + B) * C</code>.</p>
+
+            <h3>Precedence (Prioritas Operator)</h3>
+            <p>Urutan tingkatan prioritas operator dari yang tertinggi ke terendah adalah:</p>
+            <ol>
+                <li>Tanda Kurung: <code style="background:#f1f1f1;padding:2px 5px;">()</code> (Prioritas Tertinggi)</li>
+                <li>Perkalian dan Pembagian: <code style="background:#f1f1f1;padding:2px 5px;">*</code> dan <code style="background:#f1f1f1;padding:2px 5px;">/</code></li>
+                <li>Penjumlahan dan Pengurangan: <code style="background:#f1f1f1;padding:2px 5px;">+</code> dan <code style="background:#f1f1f1;padding:2px 5px;">-</code></li>
+            </ol>
+            <p><strong>Contoh Langkah Kerja:</strong> <code style="background:#f1f1f1;padding:2px 5px;">A + B * C - D</code><br>
+            Pertama, <code style="background:#f1f1f1;padding:2px 5px;">B * C</code> dikerjakan dulu menjadi <code style="background:#f1f1f1;padding:2px 5px;">A + (B * C) - D</code>, kemudian diselesaikan menjadi <code style="background:#f1f1f1;padding:2px 5px;">(A + (B * C)) - D</code>.</p>
+
+            <h3>B. PREFIX</h3>
+            <p>Prefix merupakan bentuk ekspresi di mana operator berada di depan operand.</p>
+            <div class="info-box">
+                <strong>Bentuk umum:</strong> Operator Operand Operand <br>
+                <strong>Contoh Infix:</strong> A + B &rarr; <strong>Prefix:</strong> +AB
+            </div>
+            <p>Contoh konversi: Infix <code style="background:#f1f1f1;padding:2px 5px;">A + B * C</code>. Karena <code style="background:#f1f1f1;padding:2px 5px;">B * C</code> dikerjakan dulu, bentuknya diubah menjadi <code style="background:#f1f1f1;padding:2px 5px;">+(A, *(B, C))</code>, sehingga hasil akhirnya adalah <strong>+A*BC</strong>.</p>
+            <p>Contoh lain: Infix <code style="background:#f1f1f1;padding:2px 5px;">(A + B) * (C - D)</code> diubah menjadi <strong>*+AB-CD</strong>.</p>
+
+            <h3>C. POSTFIX</h3>
+            <p>Postfix merupakan bentuk ekspresi dengan operator di belakang operand.</p>
+            <div class="info-box">
+                <strong>Bentuk umum:</strong> Operand Operand Operator <br>
+                <strong>Contoh Infix:</strong> A + B &rarr; <strong>Postfix:</strong> AB+
+            </div>
+            <p>Contoh konversi: Infix <code style="background:#f1f1f1;padding:2px 5px;">A + B * C</code> dikerjakan dari perkalian dulu, menjadi <strong>ABC*+</strong>.</p>
+            <p>Contoh lain: Infix <code style="background:#f1f1f1;padding:2px 5px;">(A + B) * (C - D)</code> diubah secara bertahap: <code style="background:#f1f1f1;padding:2px 5px;">AB+</code>, kemudian <code style="background:#f1f1f1;padding:2px 5px;">CD-</code>, lalu dikalikan menjadi <strong>AB+CD-*</strong>.</p>
+
+            <h2>Perbedaan Infix, Prefix, dan Postfix</h2>
+            <table class="table-box">
+                <thead>
+                    <tr><th>Infix</th><th>Prefix</th><th>Postfix</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>A + B</td><td>+AB</td><td>AB+</td></tr>
+                    <tr><td>A - B</td><td>-AB</td><td>AB-</td></tr>
+                    <tr><td>A * B</td><td>*AB</td><td>AB*</td></tr>
+                    <tr><td>A / B</td><td>/AB</td><td>AB/</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Cara Konversi Infix ke Postfix Menggunakan Stack</h2>
+            <p>Proses konversi otomatis oleh komputer dilakukan dengan memanfaatkan bantuan struktur data <strong>Stack</strong>.</p>
+            <p><strong>Contoh Kasus:</strong> <code style="background:#f1f1f1;padding:2px 5px;">A + B * C</code></p>
+            <ul>
+                <li>Baca karakter <strong>A</strong> &rarr; Masuk Output: <code style="background:#f1f1f1;padding:2px 5px;">A</code></li>
+                <li>Baca operator <strong>+</strong> &rarr; Masuk Stack: <code style="background:#f1f1f1;padding:2px 5px;">[+]</code></li>
+                <li>Baca karakter <strong>B</strong> &rarr; Masuk Output: <code style="background:#f1f1f1;padding:2px 5px;">A B</code></li>
+                <li>Baca operator <strong>*</strong> &rarr; Karena prioritas * lebih tinggi dari +, masuk Stack: <code style="background:#f1f1f1;padding:2px 5px;">[+, *]</code></li>
+                <li>Baca karakter <strong>C</strong> &rarr; Masuk Output: <code style="background:#f1f1f1;padding:2px 5px;">A B C</code></li>
+                <li>Ekspresi habis &rarr; Kosongkan isi isi Stack ke Output. Hasil akhir: <strong>A B C * +</strong></li>
+            </ul>
+
+            <!-- TEMPAT FOTO CONTOH NOTASI -->
+            <div class="img-container">
+                <img src="infix,prefix,profix.png" alt="Ilustrasi Konversi Notasi" class="example-img" onerror="this.src='https://placehold.co'">
+                <span class="img-caption"></span>
+            </div>
+
+            <h2>Implementasi Python:</h2>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">infix_to_postfix.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-infix', this)">Copy</button>
+                </div>
+                <pre><code id="code-infix" class="language-python">def infixToPostfix(exp):
+    prec = {"*": 3, "/": 3, "+": 2, "-": 2, "(": 1}
+    stack = []
+    output = []
+    tokens = exp.split()
+
+    for token in tokens:
+        if token.isalnum():
+            output.append(token)
+        elif token == "(":
+            stack.append(token)
+        elif token == ")":
+            top_token = stack.pop()
+            while top_token != "(":
+                output.append(top_token)
+                top_token = stack.pop()
+        else:
+            while stack and (prec[stack[-1]] >= prec[token]):
+                output.append(stack.pop())
+            stack.append(token)
+
+    while stack:
+        output.append(stack.pop())
+        
+    return " ".join(output)
+
+print(infixToPostfix("A + B * C")) # Output: A B C * +</code></pre>
+            </div>
+
+            <h2>Contoh Soal:</h2>
+            <p>Buatlah program Python untuk mengubah ekspresi Infix menjadi Postfix dengan ketentuan berikut:
+
+a. Gunakan struktur data Stack untuk menyimpan operator.
+
+b. Program menerima input berupa ekspresi Infix dari pengguna.
+
+c. Jika karakter yang dibaca berupa huruf (operand), masukkan langsung ke hasil Postfix.
+
+d. Jika karakter yang dibaca berupa operator, simpan ke dalam Stack.
+
+e. Setelah seluruh karakter selesai dibaca, keluarkan seluruh isi Stack dan gabungkan ke hasil akhir.
+
+f. Tampilkan hasil konversi Postfix.</p>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">infix_to_postfix.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-infix', this)">Copy</button>
+                </div>
+                <pre><code id="code-infix" class="language-python">
+stack = []
+postfix = ""
+infix = input("masukkan infix")
+
+for i in infix:
+    if i.isalpha():
+        postfix += i
+    else:
+        stack.append(i)
+
+while stack:
+    postfix += stack.pop()
+
+print("postfix:", postfix)
+# output:
+postfix: ABC*+
+</code></pre>
+            </div>
+
+            <h2>Evaluasi Ekspresi Postfix</h2>
+            <p><strong>Contoh Soal Evaluasi:</strong> <code style="background:#f1f1f1;padding:2px 5px;">7 8 + 3 2 + /</code></p>
+            <ol>
+                <li>Selesaikan <code style="background:#f1f1f1;padding:2px 5px;">7 8 +</code> &rarr; <code style="background:#f1f1f1;padding:2px 5px;">7 + 8 = 15</code></li>
+                <li>Selesaikan <code style="background:#f1f1f1;padding:2px 5px;">3 2 +</code> &rarr; <code style="background:#f1f1f1;padding:2px 5px;">3 + 2 = 5</code></li>
+                <li>Lakukan pembagian akhir &rarr; <code style="background:#f1f1f1;padding:2px 5px;">15 / 5 = 3</code></li>
+                <li><strong>Hasil akhir:</strong> 3</li>
+            </ol>
+
+            <h2>Kelebihan & Kekurangan</h2>
+            <p><strong>Kelebihan:</strong> Tidak memerlukan tanda kurung, lebih cepat diproses oleh komputer, dan sangat mudah dievaluasi menggunakan struktur data Stack.<br>
+            <strong>Kekurangan:</strong> Bentuk notasinya sulit dipahami secara langsung oleh manusia biasa.</p>
+
+            <h2>Contoh Soal Latihan</h2>
+            <p><strong>Soal:</strong> Konversikan bentuk ekspresi Infix berikut ini: <code style="background:#f1f1f1;padding:2px 5px;">(A + B) * (C + D)</code></p>
+            <p><strong>Jawaban:</strong><br>
+            &bull; Bentuk Prefix: <strong>*+AB+CD</strong><br>
+            &bull; Bentuk Postfix: <strong>AB+CD+*</strong></p>
+        </div>
+
+
+
+
+
+                    <!-- ================= 4. MATERI SORTING ================= -->
+        <div id="materi-sorting" class="konten-materi">
+            <h1>4. SORTING (Pengurutan Data)</h1>
+            <h2>Pengertian Sorting</h2>
+
+<p>
+Sorting merupakan proses mengurutkan sekumpulan data berdasarkan
+aturan tertentu sehingga data tersusun secara sistematis.
+Proses pengurutan dapat dilakukan dari nilai terkecil ke terbesar
+(<strong>Ascending</strong>) maupun dari nilai terbesar ke terkecil
+(<strong>Descending</strong>).
+</p>
+
+<p>
+Tujuan utama sorting adalah mempermudah proses pencarian data,
+analisis data, serta meningkatkan efisiensi kerja suatu program.
+Data yang telah terurut akan lebih mudah diproses dibandingkan
+data yang masih acak.
+</p>
+
+<div class="info-box">
+
+Sorting dapat dianalogikan seperti menyusun buku di rak
+berdasarkan nomor atau abjad. Jika buku disusun secara teratur,
+proses pencarian buku akan menjadi lebih cepat.
+
+</div>
+
+<h2>Jenis Pengurutan</h2>
+
+<ul>
+
+<li>
+<strong>Ascending</strong> → Pengurutan dari nilai kecil ke besar.
+Contoh:
+1, 2, 3, 4, 5
+</li>
+
+<li>
+<strong>Descending</strong> → Pengurutan dari nilai besar ke kecil.
+Contoh:
+5, 4, 3, 2, 1
+</li>
+
+</ul>
+
+<h2>Tujuan Sorting</h2>
+
+<ul>
+
+<li>Mempermudah pencarian data.</li>
+
+<li>Mengelompokkan data secara teratur.</li>
+
+<li>Meningkatkan efisiensi program.</li>
+
+<li>Membantu proses analisis data.</li>
+
+<li>Mempermudah pembacaan informasi.</li>
+
+</ul>
+
+<h2>Metode Sorting yang Umum Digunakan</h2>
+
+<table class="table-box">
+
+<tr>
+<th>Metode</th>
+<th>Cara Kerja</th>
+</tr>
+
+<tr>
+<td>Bubble Sort</td>
+<td>Membandingkan dan menukar elemen yang berdekatan</td>
+</tr>
+
+<tr>
+<td>Selection Sort</td>
+<td>Mencari nilai terkecil lalu menempatkannya pada posisi yang tepat</td>
+</tr>
+
+<tr>
+<td>Insertion Sort</td>
+<td>Menyisipkan data pada posisi yang sesuai</td>
+</tr>
+
+<tr>
+<td>Merge Sort</td>
+<td>Membagi data menjadi beberapa bagian kemudian digabung kembali</td>
+</tr>
+
+<tr>
+<td>Quick Sort</td>
+<td>Menggunakan pivot untuk membagi data</td>
+</tr>
+
+</table>
+
+<h2>Pengertian Bubble Sort</h2>
+
+<p>
+<strong>Bubble Sort</strong> merupakan algoritma pengurutan yang bekerja
+dengan cara membandingkan dua elemen yang berdekatan, kemudian menukarnya
+jika urutannya salah. Proses ini dilakukan berulang kali hingga seluruh
+data tersusun dengan benar.
+</p>
+
+<p>
+Metode ini dinamakan Bubble Sort karena nilai terbesar atau terkecil
+akan bergerak secara bertahap menuju posisi yang sesuai seperti
+gelembung (<em>bubble</em>) yang naik ke permukaan air.
+</p>
+
+<div class="info-box">
+
+Contoh proses Bubble Sort:
+
+Data awal:
+
+8, 5, 3, 1
+
+Langkah 1:
+
+5, 8, 3, 1
+
+Langkah 2:
+
+5, 3, 8, 1
+
+Langkah 3:
+
+5, 3, 1, 8
+
+Nilai terbesar (8) berpindah ke posisi terakhir.
+
+</div>
+
+<h2>Karakteristik Bubble Sort</h2>
+
+<ul>
+
+<li>Membandingkan dua elemen yang berdekatan.</li>
+
+<li>Melakukan pertukaran data (swapping).</li>
+
+<li>Proses dilakukan berulang hingga data terurut.</li>
+
+<li>Mudah dipahami dan diimplementasikan.</li>
+
+<li>Kurang efisien untuk data berukuran besar.</li>
+
+</ul>
+
+<h2>Pengertian Insertion Sort</h2>
+
+<p>
+<strong>Insertion Sort</strong> merupakan algoritma pengurutan yang
+bekerja dengan cara mengambil satu data kemudian menyisipkannya
+ke posisi yang benar pada bagian data yang telah terurut.
+</p>
+
+<p>
+Algoritma ini mirip seperti seseorang menyusun kartu remi di tangan.
+Setiap kartu baru akan dimasukkan ke posisi yang sesuai sehingga
+susunannya tetap terurut.
+</p>
+
+<div class="info-box">
+
+Contoh proses Insertion Sort:
+
+Data awal:
+
+8, 5, 3, 1
+
+Langkah 1:
+
+5, 8, 3, 1
+
+Langkah 2:
+
+3, 5, 8, 1
+
+Langkah 3:
+
+1, 3, 5, 8
+
+</div>
+
+<h2>Karakteristik Insertion Sort</h2>
+
+<ul>
+
+<li>Memproses data satu per satu.</li>
+
+<li>Menyisipkan elemen ke posisi yang benar.</li>
+
+<li>Mudah diimplementasikan.</li>
+
+<li>Cocok untuk data berukuran kecil.</li>
+
+<li>Kurang efektif untuk jumlah data besar.</li>
+
+</ul>
+
+<h2>Pengertian Selection Sort</h2>
+
+<p>
+<strong>Selection Sort</strong> merupakan algoritma pengurutan yang
+bekerja dengan mencari nilai terkecil atau terbesar dari data,
+kemudian menempatkannya pada posisi yang sesuai.
+</p>
+
+<p>
+Proses tersebut dilakukan secara berulang sampai seluruh data
+tersusun secara berurutan.
+</p>
+
+<div class="info-box">
+
+Contoh proses Selection Sort:
+
+Data awal:
+
+8, 5, 3, 1
+
+Langkah 1:
+
+Cari nilai terkecil → 1
+
+Tukar dengan posisi pertama:
+
+1, 5, 3, 8
+
+Langkah 2:
+
+Cari nilai terkecil berikutnya → 3
+
+1, 3, 5, 8
+
+</div>
+
+<h2>Karakteristik Selection Sort</h2>
+
+<ul>
+
+<li>Mencari nilai minimum atau maksimum.</li>
+
+<li>Melakukan pertukaran data seperlunya.</li>
+
+<li>Jumlah pertukaran relatif sedikit.</li>
+
+<li>Mudah dipahami.</li>
+
+<li>Kurang efisien untuk data berukuran besar.</li>
+
+</ul>
+            <ul>
+                <li><strong>Ascending:</strong> Pengurutan dari nilai terkecil ke terbesar (Contoh: 1, 2, 3, 4).</li>
+                <li><strong>Descending:</strong> Pengurutan dari nilai terbesar ke terkecil (Contoh: 4, 3, 2, 1).</li>
+            </ul>
+
+            <!-- TEMPAT FOTO CONTOH SORTING -->
+            <div class="img-container">
+                <img src="sorting.png" alt="Ilustrasi Bubble Sort" class="example-img" onerror="this.src='https://placehold.co'">
+                <span class="img-caption">Gambar 4: Proses Pertukaran Nilai (Swapping) pada Algoritma Bubble Sort</span>
+            </div>
+
+            <h2>Implementasi Bubble Sort di Python</h2>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">bubble_sort.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-sorting', this)">Copy</button>
+                </div>
+                <pre><code id="code-sorting" class="language-python"># Algoritma Bubble Sort
+a = [5, 3, 8, 1]
+
+for i in range(len(a)):
+    for j in range(len(a) - 1):
+        if a[j] > a[j+1]:
+            # Proses tukar posisi data (Swapping)
+            a[j], a[j+1] = a[j+1], a[j]
+
+print("Hasil Sorting Ascending:", a) 
+# Output: Hasil Sorting Ascending: [1, 3, 5, 8]</code></pre>
+            </div>
+        <h2>Implementasi Insertion Sort di Python</h2>
+
+<div class="code-box">
+<div class="code-header">
+<div class="code-title">
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+<span class="file-label">insertion_sort.py</span>
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-insertion', this)">
+Copy
+</button>
+
+</div>
+
+<pre><code id="code-insertion" class="language-python">
+# Algoritma Insertion Sort
+data = [8, 5, 3, 1]
+print("Data awal:", data)
+
+for i in range(1, len(data)):
+    key = data[i]
+    j = i - 1
+    while j >= 0 and data[j] > key:
+        data[j+1] = data[j]
+        j -= 1
+
+    data[j+1] = key
+print("Data setelah sorting:", data)
+
+# Output:
+# Data awal: [8, 5, 3, 1]
+# Data setelah sorting: [1, 3, 5, 8]
+</code></pre>
+</div>
+
+
+<h2>Implementasi Selection Sort di Python</h2>
+
+<div class="code-box">
+<div class="code-header">
+
+<div class="code-title">
+
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+
+<span class="file-label">
+selection_sort.py
+</span>
+
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-selection', this)">
+Copy
+</button>
+
+</div>
+
+<pre><code id="code-selection" class="language-python">
+# Algoritma Selection Sort
+data = [8, 5, 3, 1]
+print("Data awal:", data)
+
+for i in range(len(data)):
+    indeks_min = i
+    for j in range(i+1, len(data)):
+        if data[j] < data[indeks_min]:
+            indeks_min = j
+    data[i], data[indeks_min] = (
+        data[indeks_min],
+        data[i]
+    )
+
+print("Data setelah sorting:", data)
+
+# Output:
+# Data awal: [8, 5, 3, 1]
+# Data setelah sorting: [1, 3, 5, 8]
+</code></pre>
+</div>
+<h2>Contoh soal:</h2>
+<p>Buat program Python yang dapat mengurutkan data menggunakan Bubble Sort, Insertion Sort, dan Selection Sort dengan ketentuan:
+(a) Data awal berupa:
+[12, 4, 8, 2, 15]
+(b) Tampilkan hasil pengurutan dari masing-masing metode
+(c) Gunakan urutan Ascending
+(d) Bandingkan hasil akhir dari ketiga metode
+Output yang diharapkan:
+Bubble Sort    : [2, 4, 8, 12, 15]
+Insertion Sort : [2, 4, 8, 12, 15]
+Selection Sort : [2, 4, 8, 12, 15]
+Karena algoritmanya berbeda tetapi tujuannya sama, hasil akhirnya tetap sama; yang berbeda adalah langkah proses pengurutannya.</p>
+<div class="code-box">
+<div class="code-header">
+
+<div class="code-title">
+
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+
+<span class="file-label">
+sorting.py
+</span>
+
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-selection', this)">
+Copy
+</button>
+
+</div>
+
+<pre><code id="code-selection" class="language-python">
+# Data awal
+data = [12, 4, 8, 2, 15]
+# ================= Bubble Sort =================
+bubble = data.copy()
+for i in range(len(bubble)):
+    for j in range(len(bubble)-1):
+        if bubble[j] > bubble[j+1]:
+            bubble[j], bubble[j+1] = bubble[j+1], bubble[j]
+
+# ================= Insertion Sort =================
+insertion = data.copy()
+for i in range(1, len(insertion)):
+    key = insertion[i]
+    j = i - 1
+    while j >= 0 and insertion[j] > key:
+        insertion[j+1] = insertion[j]
+        j -= 1
+    insertion[j+1] = key
+
+# ================= Selection Sort =================
+selection = data.copy()
+for i in range(len(selection)):
+    min_index = i
+    for j in range(i+1, len(selection)):
+        if selection[j] < selection[min_index]:
+            min_index = j
+    selection[i], selection[min_index] = (
+        selection[min_index],
+        selection[i]
+    )
+
+# Menampilkan hasil
+print("Data awal      :", data)
+print("Bubble Sort    :", bubble)
+print("Insertion Sort :", insertion)
+print("Selection Sort :", selection)
+
+#output:
+Data awal      : [12, 4, 8, 2, 15]
+Bubble Sort    : [2, 4, 8, 12, 15]
+Insertion Sort : [2, 4, 8, 12, 15]
+Selection Sort : [2, 4, 8, 12, 15]
+</code></pre>
+</div>
+    </div>
+
+
+                <!-- ================= 7. MATERI REKURSIF (BARU) ================= -->
+        <div id="materi-rekursif" class="konten-materi">
+            <h1>7. REKURSIF (Recursion)</h1>
+            
+            <h2>Pengertian Rekursif</h2>
+            <p> Rekursif merupakan metode dalam pemrograman di mana sebuah fungsi memanggil dirinya sendiri secara berulang untuk menyelesaikan suatu masalah hingga mencapai kondisi berhenti (Base Case). Metode ini digunakan untuk memecah masalah besar menjadi bagian-bagian yang lebih kecil sehingga proses penyelesaiannya menjadi lebih sederhana.
+Pada rekursif terdapat dua bagian penting:
+Base Case (kondisi berhenti) → kondisi yang menghentikan proses pemanggilan fungsi agar tidak terjadi perulangan tanpa akhir.
+Recursive Case (pemanggilan rekursif) → bagian di mana fungsi memanggil dirinya sendiri dengan nilai yang semakin mendekati Base Case.</p>
+<h2>Karakteristik Rekursif</h2>
+
+<ul>
+
+<li>Fungsi memanggil dirinya sendiri.</li>
+
+<li>Memiliki kondisi berhenti (Base Case).</li>
+
+<li>Memiliki proses pemanggilan ulang (Recursive Case).</li>
+
+<li>Menggunakan Call Stack pada memori.</li>
+
+<li>Dapat menyederhanakan penyelesaian masalah kompleks.</li>
+
+</ul>
+
+<h2>Cara Kerja Rekursif</h2>
+
+<p>
+Rekursif bekerja dengan cara memecah suatu masalah besar
+menjadi masalah yang lebih kecil hingga mencapai kondisi
+berhenti (<strong>Base Case</strong>). Setelah mencapai
+kondisi berhenti, hasil akan dikembalikan secara bertahap
+ke pemanggilan sebelumnya.
+</p>
+
+<div class="info-box">
+
+Contoh perhitungan faktorial:
+
+5!
+
+= 5 × 4!
+
+= 5 × 4 × 3!
+
+= 5 × 4 × 3 × 2!
+
+= 5 × 4 × 3 × 2 × 1
+
+= 120
+
+</div>
+
+<h2>Penerapan Rekursif Dalam Kehidupan Nyata</h2>
+
+<ul>
+
+<li>Menghitung faktorial.</li>
+<li>Menghitung deret Fibonacci.</li>
+<li>Pencarian pada struktur Tree.</li>
+<li>Algoritma Divide and Conquer.</li>
+<li>Menara Hanoi (Tower of Hanoi).</li>
+<li>Penelusuran folder pada komputer.</li>
+
+</ul>
+
+<h2>Implementasi Deret Fibonacci</h2>
+<div class="code-box">
+<div class="code-header">
+<div class="code-title">
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+<span class="file-label">
+fibonacci_rekursif.py
+</span>
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-fibonacci', this)">
+Copy
+</button>
+
+</div>
+
+<pre><code id="code-fibonacci" class="language-python">
+def fibonacci(n):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
+
+angka = 7
+print("Deret Fibonacci:")
+for i in range(angka):
+    print(fibonacci(i), end=" ")
+
+# Output:
+# Deret Fibonacci:
+# 0 1 1 2 3 5 8
+</code></pre>
+</div>
+
+
+            <div class="info-box">
+                Di dalam sistem komputer, proses rekursif memanfaatkan struktur data <strong>Stack</strong> secara internal (disebut <em>Call Stack</em>) untuk menyimpan riwayat panggilan fungsi sebelum mencapai kondisi berhenti.
+            </div>
+
+            <h2>Komponen Wajib Fungsi Rekursif</h2>
+            <p>Setiap fungsi rekursif yang dibuat wajib memiliki dua komponen utama agar program tidak berjalan tanpa henti (*infinite loop*) yang bisa membuat memori komputer penuh (*Stack Overflow*):</p>
+            <ul>
+                <li><strong>Base Case (Kondisi Batas):</strong> Kondisi mutlak yang menyebabkan fungsi berhenti memanggil dirinya sendiri dan mulai mengembalikan nilai.</li>
+                <li><strong>Recursion Case (Langkah Rekursif):</strong> Bagian kode di mana fungsi memanggil dirinya sendiri dengan nilai parameter yang semakin mengecil mendekati Base Case.</li>
+            </ul>
+
+            <h2>Implementasi Hitung Faktorial di Python</h2>
+            <p>Contoh klasik penerapan rekursif adalah menghitung nilai Faktorial (!). Misalnya <code style="background:#f1f1f1;padding:2px 5px;">5! = 5 * 4 * 3 * 2 * 1 = 120</code>.</p>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">faktorial_rekursif.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-rekursif', this)">Copy</button>
+                </div>
+                <pre><code id="code-rekursif" class="language-python">def faktorial(n):
+    # 1. Base Case (Kondisi Berhenti)
+    if n == 1 or n == 0:
+        return 1
+        
+    # 2. Recursion Case (Memanggil diri sendiri)
+    else:
+        return n * faktorial(n - 1)
+
+# --- Uji Coba Fungsi ---
+angka = 5
+hasil = faktorial(angka)
+print(f"Hasil dari {angka}! adalah: {hasil}") 
+# Output: Hasil dari 5! adalah: 120</code></pre>
+            </div>
+
+<h2>Contoh soal:</h2>
+<p>Buatlah program Python menggunakan metode rekursif
+untuk menghitung nilai faktorial dengan ketentuan:
+<ul>
+<li>Input berupa bilangan bulat.</li>
+<li>Gunakan fungsi rekursif.</li>
+<li>Gunakan Base Case.</li>
+<li>Tampilkan hasil faktorial.</li>
+</ul></p>
+<div class="code-box">
+<div class="code-header">
+<div class="code-title">
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+<span class="file-label">
+rekursif.py
+</span>
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-rekursif', this)">
+Copy
+</button>
+
+</div>
+
+<pre><code id="code-rekursif" class="language-python">
+def faktorial(n):
+    # Base Case
+    if n == 0 or n == 1:
+        return 1
+
+    # Recursive Case
+    else:
+        return n * faktorial(n-1)
+# Input dari user
+angka = int(input("Masukkan angka: "))
+
+# Menampilkan hasil
+hasil = faktorial(angka)
+print("Hasil faktorial =", hasil)
+
+#output:
+Masukkan angka: 5
+Hasil faktorial = 120
+</code></pre>
+</div>
+
+            <h2>Kelebihan & Kekurangan</h2>
+            <p><strong>Kelebihan:</strong> Membuat penulisan kode menjadi sangat bersih, ringkas, dan mudah dibaca untuk kasus matematika kompleks seperti Fibonacci, Menara Hanoi, atau penelusuran pohon hierarki (Tree).<br>
+            <strong>Kekurangan:</strong> Memakan banyak penggunaan memori RAM komputer (karena efek *Call Stack*) dan jalannya program cenderung lebih lambat dibanding perulangan biasa (*looping / iteration*).</p>
+        </div>
+
+
+        <!-- ================= 5. MATERI SEARCHING ================= -->
+        <div id="materi-searching" class="konten-materi">
+            <h1>5. SEARCHING (Pencarian Data)</h1>
+            <h2>Pengertian Searching</h2>
+<p>
+Searching merupakan proses pencarian suatu data atau elemen tertentu
+di dalam sekumpulan data. Tujuan dari searching adalah menemukan
+apakah data yang dicari tersedia atau tidak, serta mengetahui posisi
+atau indeks dari data tersebut.
+</p>
+
+<p>
+Dalam pemrograman, searching sangat penting karena digunakan untuk
+mempermudah pengambilan informasi secara cepat dan efisien.
+Semakin besar jumlah data, semakin penting penggunaan algoritma
+pencarian yang tepat.
+</p>
+
+<div class="info-box">
+
+Searching dapat dianalogikan seperti mencari nama seseorang
+di daftar hadir kelas. Jika daftar masih acak, pencarian
+akan lebih lama. Namun jika daftar sudah tersusun rapi,
+pencarian menjadi lebih cepat.
+
+</div>
+
+<h2>Tujuan Searching</h2>
+<ul>
+<li>Menemukan data tertentu.</li>
+<li>Mengetahui posisi atau indeks data.</li>
+<li>Mempercepat proses pengolahan data.</li>
+<li>Meningkatkan efisiensi program.</li>
+<li>Mengurangi waktu pencarian.</li>
+</ul>
+
+<h2>Karakteristik Searching</h2>
+<ul>
+<li>Mencari data tertentu dari sekumpulan data.</li>
+<li>Dapat dilakukan pada data terurut maupun tidak terurut.</li>
+<li>Menghasilkan posisi data atau status ditemukan/tidak.</li>
+<li>Tingkat kecepatan bergantung pada algoritma yang digunakan.</li>
+</ul>
+<h2>Jenis Algoritma Searching</h2>
+            <ol>
+                <li><strong>Linear Search:</strong> Mencari data dengan cara menelusuri elemen satu per satu dari awal sampai akhir. Sangat lambat namun bisa digunakan pada data acak.</li>
+                <li><strong>Binary Search:</strong> Mencari data dengan cara membelah data menjadi dua bagian terus-menerus. Sangat cepat, namun memiliki syarat <strong>data wajib terurut terlebih dahulu</strong>.</li>
+            </ol>
+
+            <!-- TEMPAT FOTO CONTOH SEARCHING -->
+            <div class="img-container">
+                <img src="searching.png" alt="Ilustrasi Binary Search" class="example-img" onerror="this.src='https://placehold.co'">
+                <span class="img-caption">Gambar 5:</span>
+            </div>
+<h2>Pengertian Linear Search</h2>
+
+<p>
+<strong>Linear Search</strong> merupakan metode pencarian data
+dengan cara memeriksa setiap elemen satu per satu dimulai dari
+indeks pertama hingga data ditemukan atau seluruh data selesai diperiksa.
+</p>
+
+<p>
+Algoritma ini sederhana dan dapat digunakan pada data yang
+belum terurut, tetapi proses pencariannya cenderung lambat
+jika jumlah data sangat besar.
+</p>
+
+<div class="info-box">
+Contoh:
+Data:
+12, 8, 5, 20, 15
+Mencari nilai: 20
+Langkah:
+12 ❌
+8 ❌
+5 ❌
+20 ✅
+Data ditemukan pada indeks ke-3
+</div>
+
+<h2>Karakteristik Linear Search</h2>
+<ul>
+<li>Memeriksa data satu per satu.</li>
+<li>Tidak membutuhkan data terurut.</li>
+<li>Mudah diimplementasikan.</li>
+<li>Cocok untuk data kecil.</li>
+<li>Kurang efisien untuk data besar.</li>
+</ul>
+
+<h2>Pengertian Binary Search</h2>
+
+<p>
+<strong>Binary Search</strong> merupakan metode pencarian
+yang bekerja dengan membagi data menjadi dua bagian secara
+berulang sampai data ditemukan.
+</p>
+
+<p>
+Metode ini jauh lebih cepat dibanding Linear Search,
+namun memiliki syarat bahwa data harus sudah diurutkan
+terlebih dahulu.
+</p>
+
+<div class="info-box">
+Contoh:
+Data:
+2, 5, 8, 12, 15, 18, 20
+Mencari nilai: 15
+Langkah:
+Tengah = 12
+15 > 12 → cari ke kanan
+Tengah berikutnya = 18
+15 < 18 → cari ke kiri
+Ketemu = 15
+</div>
+
+<h2>Karakteristik Binary Search</h2>
+<ul>
+<li>Data harus sudah terurut.</li>
+<li>Membagi data menjadi dua bagian.</li>
+<li>Proses pencarian lebih cepat.</li>
+<li>Sangat efisien untuk data besar.</li>
+<li>Lebih kompleks dibanding Linear Search.</li>
+</ul>
+
+<h2>Perbandingan Linear Search dan Binary Search</h2>
+
+<table class="table-box">
+
+<tr>
+<th>Aspek</th>
+<th>Linear Search</th>
+<th>Binary Search</th>
+</tr>
+
+<tr>
+<td>Data Terurut</td>
+<td>Tidak wajib</td>
+<td>Wajib</td>
+</tr>
+
+<tr>
+<td>Kecepatan</td>
+<td>Lebih lambat</td>
+<td>Lebih cepat</td>
+</tr>
+
+<tr>
+<td>Kompleksitas</td>
+<td>O(n)</td>
+<td>O(log n)</td>
+</tr>
+
+<tr>
+<td>Implementasi</td>
+<td>Mudah</td>
+<td>Lebih kompleks</td>
+</tr>
+
+</table>            
+            <h2>Implementasi Linear & Binary Search di Python</h2>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">searching_algorithms.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-searching', this)">Copy</button>
+                </div>
+                <pre><code id="code-searching" class="language-python"># 1. Linear Search
+def linear_search(data, target):
+    for i in range(len(data)):
+        if data[i] == target:
+            return i # Mengembalikan posisi indeks
+    return -1
+
+# 2. Binary Search (Data wajib sorted)
+def binary_search(data, target):
+    awal = 0
+    akhir = len(data) - 1
+    while awal <= akhir:
+        tengah = (awal + akhir) // 2
+        if data[tengah] == target:
+            return tengah
+        elif target < data[tengah]:
+            akhir = tengah - 1
+        else:
+            awal = tengah + 1
+    return -1</code></pre>
+            </div>
+            <h2>Contoh Soal:</h2>
+
+<p>
+Buat program Python untuk mencari data menggunakan
+Linear Search dan Binary Search dengan ketentuan:
+(a) Data awal berupa:
+[2, 5, 8, 12, 15, 18, 20]
+
+(b) Data yang dicari adalah:
+15
+
+(c) Tampilkan posisi indeks data
+
+(d) Jika data tidak ditemukan tampilkan
+"Data tidak ditemukan"
+
+Output yang diharapkan:
+
+Linear Search:
+Data ditemukan pada indeks 4
+
+Binary Search:
+Data ditemukan pada indeks 4
+</p>
+
+<div class="code-box">
+<div class="code-header">
+
+<div class="code-title">
+
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+
+<span class="file-label">
+searching.py
+</span>
+
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-searching-soal', this)">
+Copy
+</button>
+
+</div>
+
+<pre><code id="code-searching-soal" class="language-python">
+# Data awal
+data = [2, 5, 8, 12, 15, 18, 20]
+target = 15
+
+# ================= Linear Search =================
+linear = -1
+for i in range(len(data)):
+    if data[i] == target:
+        linear = i
+        break
+
+# ================= Binary Search =================
+awal = 0
+akhir = len(data)-1
+binary = -1
+while awal <= akhir:
+    tengah = (awal + akhir)//2
+    if data[tengah] == target:
+        binary = tengah
+        break
+    elif target < data[tengah]:
+        akhir = tengah - 1
+    else:
+        awal = tengah + 1
+
+
+# Menampilkan hasil
+print("Linear Search:")
+if linear != -1:
+    print("Data ditemukan pada indeks", linear)
+else:
+    print("Data tidak ditemukan")
+print("\nBinary Search:")
+
+if binary != -1:
+    print("Data ditemukan pada indeks", binary)
+else:
+    print("Data tidak ditemukan")
+
+# Output:
+# Linear Search:
+# Data ditemukan pada indeks 4
+#
+# Binary Search:
+# Data ditemukan pada indeks 4
+</code></pre>
+
+</div>
+        </div>
+
+        <!-- ================= 6. MATERI HASHING ================= -->
+        <div id="materi-hashing-real" class="konten-materi">
+            <h1>6. HASHING (Tabel Hash)</h1>
+            <h2>Pengertian Hashing</h2>
+
+<p>
+Hashing merupakan teknik penyimpanan dan pencarian data
+menggunakan fungsi khusus yang disebut <strong>Hash Function</strong>.
+Fungsi tersebut digunakan untuk mengubah suatu nilai
+(<em>key</em>) menjadi alamat atau indeks tertentu
+dalam sebuah tabel yang disebut <strong>Hash Table</strong>.
+</p>
+
+<p>
+Tujuan utama hashing adalah mempercepat proses penyimpanan
+dan pencarian data sehingga tidak perlu memeriksa seluruh
+isi data satu per satu.
+</p>
+
+<div class="info-box">
+
+Hashing dapat dianalogikan seperti loker di sekolah.
+Setiap siswa memiliki nomor tertentu.
+Nomor tersebut digunakan untuk menentukan loker
+tempat menyimpan barang.
+Contoh:
+Nomor siswa = 54
+Ukuran tabel = 11
+Hash = 54 % 11
+Hash = 10
+Maka data disimpan pada slot ke-10.
+</div>
+
+<h2>Karakteristik Hashing</h2>
+<ul>
+<li>Menggunakan Hash Function.</li>
+<li>Data disimpan pada slot tertentu.</li>
+<li>Proses pencarian sangat cepat.</li>
+<li>Dapat terjadi Collision.</li>
+<li>Menggunakan Hash Table.</li>
+</ul>
+
+<h2>Collision (Tabrakan Data)</h2>
+<p>
+Collision terjadi ketika dua data berbeda
+menghasilkan indeks slot yang sama.
+Contoh:
+77 % 11 = 0
+44 % 11 = 0
+Kedua data tersebut masuk ke slot yang sama.
+</p>
+
+<h2>Metode Penanganan Collision</h2>
+<table class="table-box">
+<tr>
+<th>Metode</th>
+<th>Cara Kerja</th>
+</tr>
+
+<tr>
+<td>Linear Probing</td>
+<td>Mencari slot kosong berikutnya</td>
+</tr>
+
+<tr>
+<td>Quadratic Probing</td>
+<td>Menggunakan lompatan kuadrat</td>
+</tr>
+
+<tr>
+<td>Chaining</td>
+<td>Menyimpan data tabrakan dalam list</td>
+</tr>
+
+</table>
+            <div class="info-box">Rumus dasar indeks posisi: <strong>Hash = Key % ukuran_tabel</strong></div>
+            
+            <!-- TEMPAT FOTO CONTOH HASHING -->
+            <div class="img-container">
+                <img src="Hashing.png" alt="Ilustrasi Collision Hashing" class="example-img" onerror="this.src='https://placehold.co'">
+                <span class="img-caption">Gambar 6:</span>
+            </div>
+
+            <h2>Implementasi Chaining Hashing di Python</h2>
+            <div class="code-box">
+                <div class="code-header">
+                    <div class="code-title"><div class="dots"><div class="dot dot-1"></div><div class="dot dot-2"></div><div class="dot dot-3"></div></div><span class="file-label">hashing_chaining.py</span></div>
+                    <button class="copy-btn" onclick="salinKode('code-hashing', this)">Copy</button>
+                </div>
+                <pre><code id="code-hashing" class="language-python"># Membuat tabel hash kosong dengan 11 slot berantai
+table = [[] for i in range(11)]
+
+def hash_function(x):
+    return x % 11
+
+def insert_data(data):
+    indeks_slot = hash_function(data)
+    table[indeks_slot].append(data)
+
+# Memasukkan data tabrakan (Collision)
+insert_data(77)
+insert_data(44)
+insert_data(55)
+
+print("Struktur Tabel Hash Chaining:", table)
+# Output: [[77, 44, 55], [], [], [], [], [], [], [], [], [], []]</code></pre>
+            </div>
+            <h2>Contoh Soal:</h2>
+
+<p>
+Buat program Python menggunakan metode
+Hashing dengan teknik Chaining
+dengan ketentuan:
+
+(a) Data awal:
+
+[54, 26, 93, 17, 77, 31, 44, 55, 20]
+
+(b) Ukuran Hash Table = 11
+
+(c) Gunakan rumus:
+
+Hash = data % 11
+
+(d) Tampilkan hasil Hash Table
+
+Output yang diharapkan:
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<div class="code-title">
+
+<div class="dots">
+<div class="dot dot-1"></div>
+<div class="dot dot-2"></div>
+<div class="dot dot-3"></div>
+</div>
+
+<span class="file-label">
+hashing.py
+</span>
+
+</div>
+
+<button class="copy-btn"
+onclick="salinKode('code-hashing-soal', this)">
+Copy
+</button>
+</div>
+
+<pre><code id="code-hashing-soal" class="language-python">
+class Hash:
+    def __init__(self):
+        self.panjang = 11
+    def remainderFunction(self, data):
+        return data % self.panjang
+    def createHashTable(self):
+        return [[] for i in range(self.panjang)]
+
+def chaining(data, hashTable):
+    for i in range(len(data)):
+        idx = hash.remainderFunction(data[i])
+        hashTable[idx].append(data[i])
+
+# Data awal
+data = [54,26,93,17,77,31,44,55,20]
+hash = Hash()
+hashTable = hash.createHashTable()
+chaining(data, hashTable)
+print("Hash Table:")
+print(hashTable)
+
+# Output:
+# Hash Table:
+# [[77,44,55],[],[46],[58],[26],
+#  [93],[17],[20],[31],[54],[]]
+</code></pre>
+</div>
+        </div>
+        
+    <!-- ========================================================= -->
+    <!-- SCRIPT JAVASCRIPT: LOGIKA PENYARING & FUNGSI COPY CODE    -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. Ambil kata kunci pencarian dari URL (?q=...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q') ? urlParams.get('q').toLowerCase().trim() : '';
+
+        // 2. LOGIKA PENYARING: Menentukan materi mana yang harus dibuka (display: block)
+        if (query === 'stack') {
+            document.getElementById('materi-stack').style.display = 'block';
+        } else if (query === 'queue') {
+            document.getElementById('materi-queue').style.display = 'block';
+        } else if (query === 'hash' || query === 'infix' || query === 'postfix' || query === 'prefix') {
+            document.getElementById('materi-hash').style.display = 'block';
+        } else if (query === 'sorting' || query === 'sort') {
+            document.getElementById('materi-sorting').style.display = 'block';
+        } else if (query === 'searching' || query === 'search') {
+            document.getElementById('materi-searching').style.display = 'block';
+        } else if (query === 'hashing') {
+            document.getElementById('materi-hashing-real').style.display = 'block';
+        } else if (query === 'rekursif' || query === 'recursion') {
+            document.getElementById('materi-rekursif').style.display = 'block';
+
+        } else {
+            // Jika mengetik kata kunci yang tidak terdaftar
+            document.getElementById('materi-not-found').style.display = 'block';
+            // Tambahkan baris ini di dalam rentetan if-else materi.html
+        }
+
+        // 3. Fungsi bawaan untuk mengaktifkan tombol "Copy" pada kotak kode VS Code
+        function salinKode(idElemen, button) {
+            const teksKode = document.getElementById(idElemen).innerText;
+            navigator.clipboard.writeText(teksKode).then(() => {
+                button.innerText = 'Copied!';
+                button.style.backgroundColor = '#27c93f'; // Berubah jadi hijau saat sukses
+                
+                setTimeout(() => {
+                    button.innerText = 'Copy';
+                    button.style.backgroundColor = '#3a3a3a'; // Kembali ke warna semula
+                }, 2000);
+            }).catch(err => {
+                console.error('Gagal menyalin kode: ', err);
+            });
+            
+        }
+        
+    </script>
+</body>
+</html>

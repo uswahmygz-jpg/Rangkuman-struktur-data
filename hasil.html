@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pencarian Materi</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px 20px; background-color: #f9f9f9; color: #333; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 600px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); box-sizing: border-box; }
+        h2 { color: #333; margin-top: 0; font-size: 20px; }
+        .keyword { color: #4285F4; font-style: italic; }
+        .materi-box { margin-top: 25px; padding: 20px; border-left: 4px solid #4285F4; background: #f0f4f9; border-radius: 0 8px 8px 0; }
+        .btn-link { display: inline-block; margin-top: 12px; background-color: #4285F4; color: white; text-decoration: none; padding: 10px 16px; border-radius: 4px; font-weight: bold; font-size: 14px; }
+        .back-link { display: inline-block; margin-top: 25px; color: #34A853; text-decoration: none; font-weight: bold; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hasil pencarian untuk: "<span id="kata-dicari" class="keyword">...</span>"</h2>
+        <div id="konten-hasil"><p>Memproses pencarian...</p></div>
+        <a href="index.html" class="back-link">← Kembali Cari Lagi</a>
+    </div>
+        <!-- KODE UPDATE UNTUK HASIL.HTML (PALING BAWAH) -->
+    <script>
+        // 1. Ambil kata yang diketik pengguna dari URL halaman
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q') ? urlParams.get('q').toLowerCase().trim() : '';
+
+        // Tampilkan teks kata kunci di layar pembuka
+        document.getElementById('kata-dicari').innerText = query;
+
+        const wadahHasil = document.getElementById('konten-hasil');
+
+        // 2. DAFTAR KATA KUNCI BARU: Menambahkan infix, postfix, sorting, searching, hashing
+        const kataKunciValid = [
+    'stack', 'queue', 'hash', 'hashing', 
+    'infix', 'prefix', 'postfix', 
+    'sorting', 'sort', 'searching', 'search',
+    'rekursif', 'recursion' 
+];
+
+        // 3. Sistem mengecek apakah kata kunci yang diketik ada di dalam daftar di atas
+        if (kataKunciValid.includes(query)) {
+            // Jika ada, munculkan tombol yang mengarah ke file materi gabungan (materi.html)
+            wadahHasil.innerHTML = `
+                <div class="materi-box">
+                    <p style="margin-top:0;">Materi untuk <strong>${query.toUpperCase()}</strong> berhasil ditemukan!</p>
+                    <a href="materi.html?q=${query}" class="btn-link">
+                        Buka Halaman Materi →
+                    </a>
+                </div>`;
+        } else {
+            // Jika mengetik selain kata kunci di atas
+            wadahHasil.innerHTML = `
+                <p>Maaf, file materi tidak ditemukan.</p>
+                <p style="color: #666; font-size: 14px;">Coba gunakan kata kunci: <strong>stack</strong>, <strong>queue</strong>, <strong>infix</strong>, <strong>sorting</strong>, <strong>searching</strong>, atau <strong>hashing</strong>.</p>`;
+        }
+    </script>
+
+</body>
+</html>
